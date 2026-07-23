@@ -6,21 +6,21 @@ Shared BA skills and reusable convention packages extracted from project workspa
 
 - `AGENTS.md`: shared operating rules for BA-oriented tasks
 - `Skills/`: reusable BA skill guides
-- `convention set-2/`: Union Chemist convention package for reuse in other projects
+- `convention set-2/`: FosEdu BA convention package for reuse in other projects
 
 ## convention set-2
 
-`convention set-2` packages the Union Chemist project conventions that were previously scattered across project-level folders. It includes:
+`convention set-2` packages the FosEdu BA conventions that were previously maintained in a separate shared-knowledge workspace. It includes:
 
-- BA artifact convention files for analysis, features, Jira, and user guide work
-- wireframe convention and visual system reference files
-- shared wireframe CSS used by the project wireframe outputs
+- BA artifact convention files for Epic / Story / Feature work
+- Feature spec and AC writing conventions
+- wireframe working conventions
 
 ## Projects using this set
 
 | Project | Convention package | Status | Notes |
 |---|---|---|---|
-| Union Chemist | `convention set-2` | Active | Source project used to extract and validate this package on July 23, 2026. |
+| FosEdu | `convention set-2` | Active | Migrated from `Codex-Shared-Knowledge` on July 23, 2026 so BA_skills becomes the single maintained source. |
 
 ## Maintenance notes
 

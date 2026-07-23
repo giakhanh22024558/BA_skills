@@ -1,13 +1,13 @@
 # Agent Guidance
 
-Use the BA skill and convention set in `Codex-Shared-Knowledge` as the default working framework for BA-related requests.
+Use the BA skill and convention set in this `BA_skills` repository as the default working framework for BA-related requests.
 
 ## Routing
 
 - Use `ba-professional` for high-level BA orchestration and artifact selection.
-- Use `features-spec` with `foso-feature-spec-conventions.md` for Feature-level specification work.
-- Use `user-story-acceptance-criteria` with `foso-epic-feature-story-conventions.md` and `foso-ac-writing.md` for Story and AC work.
-- Use `diagram-wireframe` with `foso-wireframe-conventions.md` for wireframe work.
+- Use `features-spec` with `convention set-2/foso-feature-spec-conventions.md` for Feature-level specification work.
+- Use `user-story-acceptance-criteria` with `convention set-2/foso-epic-feature-story-conventions.md` and `convention set-2/foso-ac-writing.md` for Story and AC work.
+- Use `diagram-wireframe` with `convention set-2/foso-wireframe-conventions.md` for wireframe work.
 - Use `business-audit` when the task is to compare outputs against approved business documents and find logic gaps.
 
 ## Mandatory approval-first rule
@@ -20,6 +20,7 @@ That plan must state:
 - which convention file(s) or source document(s) will be used
 - which file(s) will be edited
 - what will be changed
+- how the change will be implemented
 - why the change is needed
 
 The agent must not create, edit, rename, move, or delete files until the user explicitly approves the plan.

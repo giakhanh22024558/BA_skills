@@ -35,9 +35,9 @@ Use convention-driven routing only:
 - Do not hard-code or assume a local `references/` folder. If the convention maps the content into another folder, another repo area, or renamed files, use that mapping exactly.
 - Route by need using the convention-defined locations and the right specialized skill:
   - use this skill for problem framing, stakeholder alignment, artifact selection, governance, prioritization, traceability, and change impact
-  - use [`features-spec.md`](C:/Users/Admin/Desktop/Fos_edu/Codex-Shared-Knowledge/Skills/features-spec.md) for feature definition, decomposition, feature scope, and feature spec writing
-  - use [`user-story-acceptance-criteria.md`](C:/Users/Admin/Desktop/Fos_edu/Codex-Shared-Knowledge/Skills/user-story-acceptance-criteria.md) for story writing, story spec structure, and acceptance criteria
-  - use [`diagram-wireframe.md`](C:/Users/Admin/Desktop/Fos_edu/Codex-Shared-Knowledge/Skills/diagram-wireframe.md) for screen structure, layout, and wireframe packages
+  - use [`features-spec.md`](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/features-spec.md) for feature definition, decomposition, feature scope, and feature spec writing
+  - use [`user-story-acceptance-criteria.md`](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/user-story-acceptance-criteria.md) for story writing, story spec structure, and acceptance criteria
+  - use [`diagram-wireframe.md`](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/diagram-wireframe.md) for screen structure, layout, and wireframe packages
 - If the convention does not declare a path for one of these topics, surface the gap explicitly and use the nearest approved project source instead of inventing a new path.
 
 ## Step 3: Run the core BA workflow
