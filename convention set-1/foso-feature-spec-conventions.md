@@ -4,7 +4,7 @@ How to create and maintain Feature specification files. **Applies to every proje
 
 ## Definition
 
-A Feature spec is a **structured document that explains one Feature's business scope, sub-capabilities, rules, wireframe references, and component-level meaning**.
+A Feature spec is a **structured document that explains one Feature's business intent, scope, rules, end-to-end flow, wireframe references, and component-level meaning**.
 
 This convention exists so Feature specs:
 
@@ -41,9 +41,8 @@ Rules:
 Use the following sections only when writing a real Feature spec file:
 
 - `History`
-- `Description`
-- optional `Wireframe`
-- optional `Component Description`
+- `Feature Brief`
+- `Feature Details`
 
 Do not invent extra sections such as:
 
@@ -52,35 +51,117 @@ Do not invent extra sections such as:
 - assumptions sections outside the approved structure
 - design guidance blocks outside the approved structure
 
+Inside `Feature Details`, when a Feature contains meaningful rule-driven behavior, prefer separating `Business Rules` and `System Behavior` instead of mixing both into one generic rule block.
+
 ## Feature spec section rules
 
-### Description
+### Feature Brief
 
-Write a short business-facing description in plain language.
+`Feature Brief` is the high-level alignment block. It should help BA, Designer, Developer, QA, and stakeholders understand the business purpose before they read detailed logic.
 
-Focus on:
+`Feature Brief` must include one table with these rows:
 
-- the purpose of the Feature
-- the business value
-- the grouped capability or scope covered by the Feature
-- the important scope boundary when needed
+1. `Objective` — the core business objective of this Feature
+2. `Relevant Users` — the actors involved, aligned with the core actors recognized by the system
+3. `Triggers` — the user actions, system events, or business situations that trigger use of this Feature
+4. `Expected Outcome` — the expected business or user result
+5. `Scope` — the exact scope boundary of the Feature; enforce this carefully to avoid drift
 
-Do not repeat Epic, Story, and Feature metadata unnecessarily.
+Recommended table:
+
+| Item | Content |
+|---|---|
+| `Objective` | `<core business objective>` |
+| `Relevant Users` | `<actors involved>` |
+| `Triggers` | `<user actions / system events / business triggers>` |
+| `Expected Outcome` | `<expected result>` |
+| `Scope` | `<in-scope boundary>` |
+
+Rules:
+
+- `Objective` must describe why this Feature exists, not merely restate the title
+- `Relevant Users` must use the approved actor vocabulary of the project
+- `Triggers` must make clear how or when the Feature begins
+- `Expected Outcome` must describe what success looks like
+- `Scope` must be explicit enough to stop uncontrolled expansion
+- keep the brief concise and business-facing
+
+### Feature Details
+
+`Feature Details` contains the implementation-relevant business detail for the Feature.
+
+This section may include:
+
+- `End-to-End Flow`
+- `Wireframe`
+- `Component Description`
+- `Business Rules`
+- `System Behavior`
+
+### End-to-End Flow
+
+Include this block when the Feature needs a complete flow description rather than isolated rules.
+
+Use a diagram to describe one full feature flow. Prefer a simple text flow or Mermaid-style structure that clearly shows the sequence and decision points.
+
+Example:
+
+```text
+View course detail
+        ↓
+Choose register
+        ↓
+Select batch / schedule
+        ↓
+Check seat availability
+   ┌────┴────┐
+ Available   Full
+   ↓          ↓
+Enter learner Join waiting list
+information
+   ↓
+Apply discount code
+   ↓
+Choose payment method
+   ↓
+Payment
+   ┌────┴────┐
+Success    Failure
+   ↓          ↓
+Create      Retry /
+registration change method
+and send
+confirmation
+```
+
+A good end-to-end flow should show:
+
+- starting point
+- ending point
+- acting user or actor
+- user actions
+- system responses
+- decision points
+- exception flows
+- return or retry flows
+- involved external systems when relevant
+
+Do not draw only the happy path when the Feature contains meaningful alternatives or failure handling.
 
 ### Wireframe
 
-Include this section only when the Feature genuinely needs wireframe reference.
+Include this block only when the Feature genuinely needs wireframe reference.
 
 Preferred format:
 
 - screen title
 - link to the exact reference HTML file
 
-If the Feature has no wireframe, omit the whole `Wireframe` section.
+If the Feature has no wireframe, omit the whole `Wireframe` block.
 
 ### Component Description
 
-Include this section only when the Feature has a wireframe or needs pre-wireframe component-level specification.
+Include this block only when the Feature has a wireframe or needs pre-wireframe component-level specification.
 
 Rules:
 
@@ -96,11 +177,70 @@ Recommended table:
 | `1` | `<display name>` | `Text` | `Required`, `Unique`, `Max_255_char` | `<business meaning, condition, value rule, validation>` |
 | `2` | `<display name>` | `Selection (Single)` |  | `<business meaning, condition, value rule, validation>` |
 
+### Business Rules
+
+Include this block when the Feature contains rule-driven business constraints that must stay true regardless of screen, UI, or technical implementation.
+
+Business Rules should describe:
+
+- what must be true
+- what is allowed or not allowed
+- what condition governs eligibility, validity, or business state
+
+Business Rules must not depend on:
+
+- one specific UI layout
+- one specific component state
+- one specific implementation approach
+
+Recommended table:
+
+| ID | Business Rule |
+|---|---|
+| `BR-01` | `Only batches with status Open for Enrollment may be registered` |
+| `BR-02` | `A user cannot register if the batch has reached maximum capacity` |
+| `BR-03` | `One learner cannot have two active enrollments in the same batch` |
+| `BR-04` | `The batch must still be within the registration period` |
+| `BR-05` | `When a batch is full, the system may allow joining a waiting list if that configuration is enabled` |
+
+### System Behavior
+
+Include this block when the Feature must show how the system responds once Business Rules are applied.
+
+System Behavior should describe:
+
+- the condition or trigger
+- the visible or functional system response
+- the expected handling when a rule passes or fails
+
+This section helps BA, Designer, Developer, and QA align on the same applied logic.
+
+Recommended table:
+
+| ID | Condition | System Behavior |
+|---|---|---|
+| `SB-01` | `Batch has available seats and registration is open` | `Show the batch selection button` |
+| `SB-02` | `Batch is full and waiting list is enabled` | `Disable direct registration and show the Join waiting list button` |
+| `SB-03` | `Batch is full and waiting list is disabled` | `Disable all registration actions` |
+| `SB-04` | `Batch registration period has ended` | `Show Registration closed status` |
+| `SB-05` | `Batch becomes full at submit time` | `Do not create the registration and require the user to choose another batch` |
+
+### Why Business Rules and System Behavior must be separated
+
+Separating `Business Rules` and `System Behavior` reduces these recurring problems:
+
+- developers infer behavior on their own
+- designers produce UI that does not match business logic
+- QA lacks a stable expected result
+- BA has to answer the same interpretation question repeatedly
+
+Use this split whenever the Feature contains non-trivial eligibility rules, state-dependent behavior, enrollment logic, approval logic, or similar business-controlled flows.
+
 ## Audit note handling convention
 
 When a user provides content to be audited into an existing Feature spec:
 
-1. Only add or change points that are not already covered in `Description`, `Wireframe`, `Component Description`, or the active conventions.
+1. Only add or change points that are not already covered in `Feature Brief`, `Business Rules`, `System Behavior`, `End-to-End Flow`, `Wireframe`, `Component Description`, or the active conventions.
 2. Only add points that still fit the confirmed design, wireframe, Story grouping, and approved scope.
 3. Do not silently reintroduce excessive scope, redundant detail, or conflicting design intent.
 4. If the audit input conflicts with the currently confirmed scope or design, keep the confirmed content unchanged and raise a warning instead of silently rewriting the document.
@@ -111,10 +251,12 @@ When a user provides content to be audited into an existing Feature spec:
 A Feature spec follows this convention when:
 
 1. The filename follows one consistent Feature naming structure.
-2. The document explains one coherent Feature scope.
-3. The visible sections stay within the approved structure.
-4. Wireframe and component references appear only when they materially belong to the Feature.
-5. The document stays grounded in approved business sources and does not inflate scope.
+2. The `Feature Brief` clearly explains objective, users, triggers, expected outcome, and scope.
+3. The `Feature Details` stay within the approved structure.
+4. Business Rules and System Behavior are separated when the Feature contains meaningful rule-driven behavior.
+5. The end-to-end flow explains the full business path, not just isolated steps.
+6. Wireframe and component references appear only when they materially belong to the Feature.
+7. The document stays grounded in approved business sources and does not inflate scope.
 
 ## Anti-patterns
 
@@ -122,11 +264,14 @@ A Feature spec follows this convention when:
 - Mixing multiple unrelated Features into one spec file
 - Using the spec to add unsupported scope
 - Inventing extra sections outside the approved structure
+- Writing a weak Feature Brief that does not control scope
+- Mixing business constraints and system reactions into one ambiguous rule list
+- Drawing only the happy path when the Feature has meaningful decision points or failure handling
 - Listing generic layout components with no business relevance
 - Silently applying audit notes that conflict with confirmed scope or design
 
 ## Cross-references
 
-- [foso-epic-feature-story-conventions.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/convention%20set-1/foso-epic-feature-story-conventions.md) - backlog decomposition and Epic / Story / Feature logic
-- [features-spec.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/features-spec.md) - execution skill for Feature definition and supporting spec work
+- [foso-epic-conventions.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/convention%20set-1/foso-epic-conventions.md) - backlog decomposition and Epic-level scope logic
+- [agile.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/agile.md) - execution skill for Epic, Feature, Story, and AC definition
 - [business-audit.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/business-audit.md) - audit skill for checking whether Feature specs still match approved business sources

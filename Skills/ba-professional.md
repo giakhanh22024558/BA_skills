@@ -1,6 +1,6 @@
 ---
 name: ba-professional
-description: Run a high-level business analysis orchestration workflow from problem framing through artifact selection, stakeholder alignment, governance, and value evaluation. Use when Codex needs to decide what BA artifact should be produced next and route the work into the right specialized skill such as features/spec, user story/AC, or wireframe.
+description: Run a high-level business analysis orchestration workflow from problem framing through artifact selection, stakeholder alignment, governance, and value evaluation. Use when Codex needs to decide what BA artifact should be produced next and route the work into the right specialized skill such as agile, wireframe, or audit.
 ---
 
 # ba-professional
@@ -35,8 +35,7 @@ Use convention-driven routing only:
 - Do not hard-code or assume a local `references/` folder. If the convention maps the content into another folder, another repo area, or renamed files, use that mapping exactly.
 - Route by need using the convention-defined locations and the right specialized skill:
   - use this skill for problem framing, stakeholder alignment, artifact selection, governance, prioritization, traceability, and change impact
-  - use [`features-spec.md`](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/features-spec.md) for feature definition, decomposition, feature scope, and feature spec writing
-  - use [`user-story-acceptance-criteria.md`](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/user-story-acceptance-criteria.md) for story writing, story spec structure, and acceptance criteria
+  - use [`agile.md`](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/agile.md) for Epic, Feature, Story, and Acceptance Criteria definition plus backlog decomposition
   - use [`diagram-wireframe.md`](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/diagram-wireframe.md) for screen structure, layout, and wireframe packages
 - If the convention does not declare a path for one of these topics, surface the gap explicitly and use the nearest approved project source instead of inventing a new path.
 
@@ -72,8 +71,7 @@ When writing emails or asks for action, make the request concrete with: action +
 
 Do not write every artifact inside this skill. Decide what should happen next:
 
-- if the team needs capability definition and scope boundaries, route to `features-spec`
-- if the team needs implementation-ready story detail and AC, route to `user-story-acceptance-criteria`
+- if the team needs Epic, Feature, Story, or AC definition and refinement, route to `agile`
 - if the team needs screen structure and visualized interaction flow, route to `diagram-wireframe`
 - if the team needs alignment on problem, scope, stakeholders, priorities, or change impact first, stay in this orchestration skill
 
@@ -85,8 +83,7 @@ Use:
 
 - a BA brief for problem framing and decision support
 - an elicitation plan for stakeholder sessions and information gathering
-- a feature artifact via `features-spec` for capability definition and scope shaping
-- a story artifact via `user-story-acceptance-criteria` for delivery-ready detail
+- an agile backlog artifact via `agile` for Epic, Feature, Story, and AC definition
 - a wireframe artifact via `diagram-wireframe` for interface structure and user flow
 - process models for work flows and responsibilities
 - static models for data and object relationships

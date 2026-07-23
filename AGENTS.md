@@ -5,8 +5,7 @@ Use the BA skill and convention set in this `BA_skills` repository as the defaul
 ## Routing
 
 - Use `ba-professional` for high-level BA orchestration and artifact selection.
-- Use `features-spec` with `convention set-1/foso-feature-spec-conventions.md` for Feature-level specification work.
-- Use `user-story-acceptance-criteria` with `convention set-1/foso-epic-feature-story-conventions.md` and `convention set-1/foso-ac-writing.md` for Story and AC work.
+- Use `agile` with `convention set-1/foso-epic-conventions.md`, `convention set-1/foso-feature-spec-conventions.md`, and `convention set-1/foso-story-ac-conventions.md` for Epic, Feature, Story, and AC work.
 - Use `diagram-wireframe` with `convention set-1/foso-wireframe-conventions.md` for wireframe work.
 - Use `business-audit` when the task is to compare outputs against approved business documents and find logic gaps.
 
