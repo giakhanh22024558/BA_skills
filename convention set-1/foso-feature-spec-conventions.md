@@ -1,4 +1,4 @@
-# Feature spec — working convention
+# Feature spec - working convention
 
 How to create and maintain Feature specification files. **Applies to every project** that writes Feature-level specification documents; a project may override specific paths, filenames, or section rules in its active BA convention.
 
@@ -52,6 +52,7 @@ Do not invent extra sections such as:
 - design guidance blocks outside the approved structure
 
 Inside `Feature Details`, when a Feature contains meaningful rule-driven behavior, prefer separating `Business Rules` and `System Behavior` instead of mixing both into one generic rule block.
+Inside `Feature Details`, `End-to-End Flow`, `Business Rules`, and `System Behavior` are mandatory sections for every Feature spec.
 
 ## Feature spec section rules
 
@@ -61,11 +62,11 @@ Inside `Feature Details`, when a Feature contains meaningful rule-driven behavio
 
 `Feature Brief` must include one table with these rows:
 
-1. `Objective` — the core business objective of this Feature
-2. `Relevant Users` — the actors involved, aligned with the core actors recognized by the system
-3. `Triggers` — the user actions, system events, or business situations that trigger use of this Feature
-4. `Expected Outcome` — the expected business or user result
-5. `Scope` — the exact scope boundary of the Feature; enforce this carefully to avoid drift
+1. `Objective` - the core business objective of this Feature
+2. `Relevant Users` - the actors involved, aligned with the core actors recognized by the system
+3. `Triggers` - the user actions, system events, or business situations that trigger use of this Feature
+4. `Expected Outcome` - the expected business or user result
+5. `Scope` - the exact scope boundary of the Feature; enforce this carefully to avoid drift
 
 Recommended table:
 
@@ -90,48 +91,37 @@ Rules:
 
 `Feature Details` contains the implementation-relevant business detail for the Feature.
 
-This section may include:
+This section must include:
 
 - `End-to-End Flow`
-- `Wireframe`
-- `Component Description`
 - `Business Rules`
 - `System Behavior`
 
+This section may also include, when relevant:
+
+- `Wireframe`
+- `Component Description`
+
 ### End-to-End Flow
 
-Include this block when the Feature needs a complete flow description rather than isolated rules.
+This block is mandatory for every Feature spec.
 
-Use a diagram to describe one full feature flow. Prefer a simple text flow or Mermaid-style structure that clearly shows the sequence and decision points.
+Use a Mermaid diagram as the default format to describe one full Feature flow. Prefer `flowchart TD` unless another Mermaid diagram type is clearly more suitable for the behavior being modeled.
 
 Example:
 
-```text
-View course detail
-        ↓
-Choose register
-        ↓
-Select batch / schedule
-        ↓
-Check seat availability
-   ┌────┴────┐
- Available   Full
-   ↓          ↓
-Enter learner Join waiting list
-information
-   ↓
-Apply discount code
-   ↓
-Choose payment method
-   ↓
-Payment
-   ┌────┴────┐
-Success    Failure
-   ↓          ↓
-Create      Retry /
-registration change method
-and send
-confirmation
+```mermaid
+flowchart TD
+    A[View course detail] --> B[Choose register]
+    B --> C[Select batch or schedule]
+    C --> D{Seats available?}
+    D -- Yes --> E[Enter learner information]
+    D -- No --> F[Join waiting list]
+    E --> G[Apply discount code]
+    G --> H[Choose payment method]
+    H --> I{Payment result}
+    I -- Success --> J[Create registration and send confirmation]
+    I -- Failure --> K[Retry payment or change method]
 ```
 
 A good end-to-end flow should show:
@@ -179,7 +169,9 @@ Recommended table:
 
 ### Business Rules
 
-Include this block when the Feature contains rule-driven business constraints that must stay true regardless of screen, UI, or technical implementation.
+This block is mandatory for every Feature spec.
+
+Use it to capture the rule-driven business constraints that must stay true regardless of screen, UI, or technical implementation.
 
 Business Rules should describe:
 
@@ -205,7 +197,9 @@ Recommended table:
 
 ### System Behavior
 
-Include this block when the Feature must show how the system responds once Business Rules are applied.
+This block is mandatory for every Feature spec.
+
+Use it to show how the system responds once Business Rules are applied.
 
 System Behavior should describe:
 
@@ -252,11 +246,12 @@ A Feature spec follows this convention when:
 
 1. The filename follows one consistent Feature naming structure.
 2. The `Feature Brief` clearly explains objective, users, triggers, expected outcome, and scope.
-3. The `Feature Details` stay within the approved structure.
-4. Business Rules and System Behavior are separated when the Feature contains meaningful rule-driven behavior.
+3. The `Feature Details` always include `End-to-End Flow`, `Business Rules`, and `System Behavior`.
+4. Business Rules and System Behavior are clearly separated rather than mixed into one ambiguous rule block.
 5. The end-to-end flow explains the full business path, not just isolated steps.
-6. Wireframe and component references appear only when they materially belong to the Feature.
-7. The document stays grounded in approved business sources and does not inflate scope.
+6. Mermaid is used as the default format for Feature flow visualization.
+7. Wireframe and component references appear only when they materially belong to the Feature.
+8. The document stays grounded in approved business sources and does not inflate scope.
 
 ## Anti-patterns
 
@@ -265,8 +260,9 @@ A Feature spec follows this convention when:
 - Using the spec to add unsupported scope
 - Inventing extra sections outside the approved structure
 - Writing a weak Feature Brief that does not control scope
+- Omitting `End-to-End Flow`, `Business Rules`, or `System Behavior`
 - Mixing business constraints and system reactions into one ambiguous rule list
-- Drawing only the happy path when the Feature has meaningful decision points or failure handling
+- Using text-only flow when the Feature has meaningful decision points, branching, or failure handling that should be diagrammed
 - Listing generic layout components with no business relevance
 - Silently applying audit notes that conflict with confirmed scope or design
 

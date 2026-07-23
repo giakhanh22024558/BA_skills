@@ -143,7 +143,7 @@ Good Stories are complete enough to review, build, and test as one coherent beha
 When a Feature spec is needed, keep the document aligned to the approved convention and emphasize:
 
 - Feature Brief
-- End-to-End Flow
+- End-to-End Flow, preferably in Mermaid
 - Wireframe
 - Component Description
 - Business Rules
@@ -153,7 +153,7 @@ When a Story detail is needed, keep the document aligned to the approved convent
 
 - Description
 - Preconditions
-- Main Flow
+- Main Flow, using Mermaid when the behavior contains branching or notable state change
 - Alternative Flow when meaningful
 - Postconditions
 - Wireframe and Component Description only when they materially belong
@@ -167,6 +167,7 @@ When defining Feature logic:
 
 - use Business Rules for constraints that must remain true regardless of UI or implementation
 - use System Behavior for the visible or functional system response when those rules are applied
+- use Mermaid flow diagrams when the logic needs clearer decision-path visualization across multiple states or branches
 
 This separation helps BA, Designer, Developer, and QA align on the same logic without relying on inference.
 

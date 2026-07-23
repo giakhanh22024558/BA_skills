@@ -31,3 +31,5 @@ The agent must not create, edit, rename, move, or delete files until the user ex
 - When proposing changes, prefer the smallest safe edit set that satisfies the request.
 - Do not copy the user's prompt wording directly into the final artifact by default. Use the prompt as intent input, then expand, refine, and deepen the content into clearer business-facing output with stronger structure and more complete detail.
 - Only preserve the user's wording verbatim when the user explicitly confirms that the output must follow the original wording exactly.
+- Ensure every output artifact uses correct encoding end to end. Do not leave broken characters, mojibake, missing diacritics, or any text corruption caused by encoding mismatches.
+- Before finalizing an output file, verify that the content is preserved in the correct encoding for that artifact, with UTF-8 preferred unless the active project convention or file format requires another encoding.

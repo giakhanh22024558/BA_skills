@@ -292,7 +292,9 @@ Main Flow should make clear:
 - how the system responds
 - what progression moves the Story toward completion
 
-You may use structured numbered steps instead of a diagram when that is the clearest way to explain the flow.
+Prefer a Mermaid diagram when the Story flow contains decision points, branching paths, exception handling, or retry behavior.
+
+Structured numbered steps are still acceptable when the Story flow is short, linear, and Mermaid would not improve clarity.
 
 ### Alternative Flow
 
@@ -304,6 +306,8 @@ Examples:
 - a payment attempt fails
 - required information is missing
 - the actor changes a prior selection
+
+When Alternative Flow is substantial, prefer representing the branch in Mermaid so the relationship between the main path and alternate path stays explicit.
 
 Do not force this section when no meaningful branch exists, but do not omit it when business behavior clearly changes.
 
