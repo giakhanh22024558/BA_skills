@@ -321,8 +321,8 @@ A backlog or story set follows this convention when:
 
 ## Cross-references
 
-- [foso-ac-writing.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/convention%20set-2/foso-ac-writing.md) — AC wording and sheet-level rules
-- [foso-feature-spec-conventions.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/convention%20set-2/foso-feature-spec-conventions.md) — convention for writing Feature specification files
+- [foso-ac-writing.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/convention%20set-1/foso-ac-writing.md) — AC wording and sheet-level rules
+- [foso-feature-spec-conventions.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/convention%20set-1/foso-feature-spec-conventions.md) — convention for writing Feature specification files
 - [features-spec.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/features-spec.md) — skill for feature definition and supporting spec work
 - [user-story-acceptance-criteria.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/user-story-acceptance-criteria.md) — skill for Story and AC writing
 - [business-audit.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/business-audit.md) — skill for checking whether backlog, stories, and specs still match approved business sources

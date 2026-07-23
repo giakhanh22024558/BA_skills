@@ -347,7 +347,7 @@ A wireframe cluster is acceptable under this convention when:
 
 ## Cross-references
 
-- [foso-ac-writing.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/convention%20set-2/foso-ac-writing.md) — AC writing rules that often serve as source input for wireframe behavior
-- [foso-epic-feature-story-conventions.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/convention%20set-2/foso-epic-feature-story-conventions.md) — project rules for Epic, Story, Feature, and story-spec structure
+- [foso-ac-writing.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/convention%20set-1/foso-ac-writing.md) — AC writing rules that often serve as source input for wireframe behavior
+- [foso-epic-feature-story-conventions.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/convention%20set-1/foso-epic-feature-story-conventions.md) — project rules for Epic, Story, Feature, and story-spec structure
 - [diagram-wireframe.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/diagram-wireframe.md) — execution skill for producing wireframe outputs
 - [business-audit.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/business-audit.md) — audit skill for checking whether wireframes still match business documents

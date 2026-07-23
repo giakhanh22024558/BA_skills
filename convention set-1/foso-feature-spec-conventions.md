@@ -127,6 +127,6 @@ A Feature spec follows this convention when:
 
 ## Cross-references
 
-- [foso-epic-feature-story-conventions.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/convention%20set-2/foso-epic-feature-story-conventions.md) - backlog decomposition and Epic / Story / Feature logic
+- [foso-epic-feature-story-conventions.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/convention%20set-1/foso-epic-feature-story-conventions.md) - backlog decomposition and Epic / Story / Feature logic
 - [features-spec.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/features-spec.md) - execution skill for Feature definition and supporting spec work
 - [business-audit.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/business-audit.md) - audit skill for checking whether Feature specs still match approved business sources
