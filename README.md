@@ -22,8 +22,9 @@ Shared BA skills and reusable convention packages extracted from project workspa
 `convention set-2` remains the Union Chemist convention package. It includes:
 
 - BA artifact convention files for analysis, features, Jira, and user guide work
-- wireframe convention and visual system reference files
-- shared wireframe CSS used by that project's wireframe outputs
+- wireframe convention files
+- visual system reference files grouped under `convention set-2/system_design/`
+- shared wireframe CSS grouped under `convention set-2/system_design/`
 
 ## Projects using this set
 
