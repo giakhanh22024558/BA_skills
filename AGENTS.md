@@ -29,3 +29,5 @@ The agent must not create, edit, rename, move, or delete files until the user ex
 - If the request is ambiguous, ask for clarification before editing.
 - If a source, convention, or scope conflicts with another approved source, surface the conflict first.
 - When proposing changes, prefer the smallest safe edit set that satisfies the request.
+- Do not copy the user's prompt wording directly into the final artifact by default. Use the prompt as intent input, then expand, refine, and deepen the content into clearer business-facing output with stronger structure and more complete detail.
+- Only preserve the user's wording verbatim when the user explicitly confirms that the output must follow the original wording exactly.

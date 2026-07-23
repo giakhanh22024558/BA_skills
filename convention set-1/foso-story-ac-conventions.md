@@ -1,4 +1,4 @@
-# User Story and Acceptance Criteria — working convention
+# User Story and Acceptance Criteria - working convention
 
 How to define, document, and review User Stories plus Acceptance Criteria. **Applies to every project** that uses Story-level specification and AC writing; a project may override specific paths, naming rules, or language rules in its active BA convention.
 
@@ -6,8 +6,7 @@ How to define, document, and review User Stories plus Acceptance Criteria. **App
 
 This convention defines the working rules for:
 
-- writing User Stories under an Epic
-- grouping Features under a Story
+- writing User Stories from approved Feature scope and Feature flow
 - creating Story detail files
 - writing Acceptance Criteria in a consistent format
 - keeping Story and AC wording clear, source-grounded, and testable
@@ -18,19 +17,19 @@ This convention applies to:
 
 - User Story writing
 - Story detail files and Story-spec structure
-- Feature grouping under a Story
+- Story slicing from Feature-level behavior
 - Acceptance Criteria writing
 - Story-level audit and refinement work
 
 ## Core principles
 
 1. A User Story must express one concrete interaction or system capability for one concrete actor.
-2. A Feature is a grouping layer under a Story, used to cluster related business sub-capabilities, subflows, or implementation-relevant behavior slices inside that Story's scope.
-3. A Feature must be meaningful enough to organize work clearly, but not so small that it collapses into field-level UI detail.
+2. A User Story should be derived from approved Feature scope and Feature flow, not invented independently from screens or UI fragments.
+3. A Story must be meaningful enough to deliver one coherent user-visible behavior, but small enough to remain estimable, buildable, and testable within one Sprint.
 4. A User Story should be sliced from the Feature flow into a smaller user-centered value slice, not copied mechanically from one screen or one UI block.
-5. A User Story should be small enough to be completed end-to-end within one Sprint while still delivering a testable behavior.
-6. Story and Feature wording must describe business behavior, not implementation detail.
-7. Every Story, Feature, and AC should stay traceable to a business source.
+5. Story wording must describe business behavior, not implementation detail.
+6. Acceptance Criteria must confirm the Story outcome rather than repeat the full UI description.
+7. Every Story and AC should stay traceable to a business source.
 
 ## Story decomposition convention
 
@@ -57,47 +56,46 @@ unless the business value truly separates that way.
 
 A Story is healthier when it delivers one coherent behavior that can be reviewed, implemented, and tested as a whole.
 
-### User Story -> Feature
+### Feature -> User Story
 
-Each Feature under a Story should represent:
+Treat the Feature as the broader capability container and the Story as the smaller delivery slice derived from that Feature.
 
-- one meaningful sub-capability, business slice, or grouped behavior inside the Story
-- one coherent scope area that helps explain how the Story is delivered
-- one grouping that stays below Story level and above raw component or field detail
+Each Story derived from a Feature should represent:
+
+- one meaningful user-visible behavior slice from the Feature flow
+- one coherent scope area that can be reviewed, built, and tested as a complete behavior
+- one slice that stays above raw component or field detail while still remaining smaller than the full Feature
 
 Preferred patterns:
 
-- Story: `System Admin can view the course list`
-  Feature groups under that Story may include:
-  - list display
-  - search
-  - filter
-  - sort
-- Story: `Academic Staff can create a course in the system UI`
-  Feature groups under that Story may include:
-  - basic information
-  - validation rules
-  - publishing status handling
+- Feature: `Course list management`
+  Story slices from that Feature may include:
+  - `As a System Admin, I want to view the course list, so that I can monitor available courses in the system`
+  - `As a System Admin, I want to search courses from the course list, so that I can find the needed course faster`
+  - `As a System Admin, I want to filter courses by status or category, so that I can narrow the list to the courses I need`
+- Feature: `Course creation`
+  Story slices from that Feature may include:
+  - `As an Academic Staff member, I want to create a course in the system UI, so that I can add a new course for operation`
+  - `As an Academic Staff member, I want to save a course draft with incomplete non-required information, so that I can continue completing it later`
+  - `As an Academic Staff member, I want the system to prevent course creation when required information is missing, so that invalid course records are not created`
 
 Avoid:
 
-- field-level inventory disguised as a Feature
-- one Feature that mixes several unrelated sub-capabilities
-- implementation-driven Feature wording
+- deriving Stories directly from layout fragments with no behavior boundary
+- writing one Story that absorbs the full Feature flow when it should be split
+- letting Story wording drift into implementation-driven or component-inventory language
 
 ### Story wording rule
 
-A complete Story may use the familiar structure:
+A complete Story should use the standard structure:
 
 - `As an <actor>, I want <action or capability>, so that <outcome or value>`
 
-This can be written flexibly in either English or Vietnamese as long as:
+This structure may be written in English or Vietnamese, but it must always preserve all three elements:
 
 - the actor is explicit
 - the capability is explicit
 - the user or business value is understandable
-
-Do not force rigid wording when a lighter form is clearer, but do not lose actor, action, or value.
 
 ### Do not split Stories mechanically by screen
 
@@ -120,40 +118,38 @@ Use INVEST thinking as the guardrail:
 - small enough for one Sprint
 - testable through observable outcomes
 
-## Feature-type convention inside a Story
+## Common Story patterns derived from a Feature
 
-### List-story Features
+### List-oriented Story slices
 
-A list-style Story should usually consider whether it needs Feature groups for:
+When a Feature contains list behavior, Story slicing should usually consider whether the Feature needs separate Stories for:
 
 - view list
 - search
 - filter
 - sort
 
-These utility Stories may use a shared actor label such as `User` only when the real actors are a permission-qualified group such as `Admin`, `Academic Staff`, `Teacher`, or `Learner`.
+These may become separate Stories when each one represents a distinct, testable behavior with its own conditions or acceptance boundary.
 
-These utility groupings still stay under the parent Story rather than becoming independent Stories unless the scope truly changes.
+### Detail-oriented Story slices
 
-### Detail-story Features
-
-A detail Story should check whether its Feature groups need to cover:
+A detail Feature should be reviewed to decide whether separate Stories are needed for:
 
 1. the entity's core information
 2. the child information blocks or related business blocks that the approved source explicitly expects on the detail screen
 3. which actor truly has permission to view it
 
-Do not automatically create separate Features for every child information block unless the business scope clearly requires it.
+Do not automatically create separate Stories for every child information block unless the business scope and user behavior clearly separate.
 
-If the detail screen also supports editing in the same business context, `view detail + edit` may remain inside one Story, with Features used only to organize the sub-capabilities within it.
+If the detail screen also supports editing in the same business context, `view detail + edit` may remain inside one Story only when the behavior stays coherent and still fits one Sprint.
 
-### Create-story Features
+### Create-oriented Story slices
 
 Create Stories should clarify the operating context.
 
 Preferred pattern:
 
-- `... can create ... in the system UI`
+- `As an <actor>, I want to create ... in the system UI, so that <value>`
 
 This avoids ambiguity between:
 
@@ -162,18 +158,18 @@ This avoids ambiguity between:
 - automated synchronization
 - external API creation
 
-Under the Story, Features may then group the create flow into business slices such as data entry, validation, assignment, or status handling where that grouping adds clarity.
+When a create Feature is broad, split Stories by meaningful behavior such as data entry completion, validation handling, assignment logic, or status handling only when each slice still delivers testable value.
 
-### Edit-story Features
+### Edit-oriented Story slices
 
-Edit Stories may include Feature groups for:
+Edit Stories may cover:
 
 - editing core entity information
 - editing directly related information that truly belongs in the same screen context
 
 Do not let an edit Story absorb deeper child-domain management if that child domain already deserves its own Story.
 
-### Delete-story Features
+### Delete-oriented Story slices
 
 Use delete wording only for actual deletion at Story level.
 
@@ -216,18 +212,12 @@ When two Stories look similar, check in this order:
 2. Is one Story mixing in content that actually belongs to a related but separate scope?
 3. Is one Story absorbing the scope of a child Story that should stay independent?
 
-When two Features under the same Story look similar, check:
-
-1. whether they are actually just two parts of the same grouped behavior
-2. whether one Feature is duplicating another Feature's scope
-3. whether the grouping has dropped too low and become UI-fragment detail instead of business grouping
-
 Approved logic examples:
 
-- `View course list` is its own Story
-- `View and edit course detail` may be its own Story when the operating context is unified
-- utility groups such as search, filter, and sort may live as Features under the parent list Story
-- a child information block does not automatically need a separate Feature if it only appears as part of the parent Story scope
+- `As a System Admin, I want to view the course list, so that I can monitor available courses in the system` is its own Story
+- `As an Academic Staff member, I want to view and edit course detail in one flow, so that I can maintain the course without switching context` may be its own Story when the operating context is unified
+- `As a System Admin, I want to search courses from the course list, so that I can find the needed course faster` may be its own Story when the search behavior needs distinct acceptance boundaries
+- a child information block does not automatically need a separate Story if it only appears as part of the parent Story behavior
 
 ## Story detail file convention
 
@@ -276,7 +266,7 @@ Focus on:
 - the business value
 - the user outcome
 
-Do not repeat Epic, Story, and Feature metadata unnecessarily.
+Do not repeat Epic and Feature metadata unnecessarily when the Story context is already clear.
 
 ### Preconditions
 
@@ -363,11 +353,11 @@ Recommended table:
 
 ### Definition
 
-AC is the **set of criteria that determine when a User Story is "Done"** — it describes observable behavior of the feature and is **verifiable by QA**. It answers: "when the user does X on this screen, how must the system respond?"
+AC is the **set of criteria that determine when a User Story is "Done"**. It describes observable Story behavior and answers: "when the user does X in this Story context, how must the system respond?"
 
 Acceptance Criteria should confirm outcomes, not retell the entire UI or rewrite the whole Story flow in screen-by-screen detail.
 
-### Two supported formats — pick one per project
+### Two supported formats - pick one per project
 
 The project supports **two equally first-class AC writing formats**. Pick one per project via the active project convention.
 
@@ -384,12 +374,12 @@ For a simple criterion that is just a verifiable assertion, all three clauses ar
 
 ### 6 principles for writing AC
 
-1. **Verifiable** — QA must know how to test it and answer pass/fail.
-2. **One AC = one condition** — split lines so each behavior can be validated independently.
-3. **Describe what, not how** — define behavior, not implementation.
-4. **Observable behavior** — focus on what the system does, not internal technical detail.
-5. **Cover happy path and edge cases** — error, empty, duplicate, unauthorized, and state-related cases are commonly missed.
-6. **Enough for the sprint** — AC is working specification, not decorative prose.
+1. **Verifiable** - the criterion must be clear enough to confirm pass or fail.
+2. **One AC = one condition** - split lines so each behavior can be validated independently.
+3. **Describe what, not how** - define behavior, not implementation.
+4. **Observable behavior** - focus on what the system does, not internal technical detail.
+5. **Cover happy path and edge cases** - error, empty, duplicate, unauthorized, and state-related cases are commonly missed.
+6. **Enough for the sprint** - AC is working specification, not decorative prose.
 
 ### Acceptance Criteria versus Business Rules
 
@@ -452,10 +442,10 @@ Not recommended, but if necessary:
 
 ### Story-level Acceptance Criteria table
 
-| AC ID | Criterion | Test status |
-|---|---|---|
-| `AC-XXX-01` | `<acceptance criterion>` | `Not tested` |
-| `AC-XXX-02` | `<acceptance criterion>` | `Not tested` |
+| AC ID | Criterion |
+|---|---|
+| `AC-XXX-01` | `<acceptance criterion>` |
+| `AC-XXX-02` | `<acceptance criterion>` |
 
 ### Scenario-style example
 
@@ -483,15 +473,6 @@ And the system requires the user to choose another batch
 
 Use scenario-style AC when the Story contains state-dependent behavior, branching outcomes, or timing-sensitive validation.
 
-### Test status values
-
-| Value | Meaning |
-|---|---|
-| `Not tested` | Not yet tested by QA |
-| `Passed` | Tested by QA, passing |
-| `Failed` | Tested by QA, failing |
-| `Blocked` | Cannot be tested because of a blocker |
-
 ## Audit note handling convention
 
 When a user provides content to be audited into an existing Story or AC spec:
@@ -507,20 +488,20 @@ When a user provides content to be audited into an existing Story or AC spec:
 A Story and AC set follows this convention when:
 
 1. Each Story clearly communicates which actor is doing what.
-2. Each Feature clearly communicates what grouped sub-capability it represents under that Story.
+2. Each Story can be traced back to an approved Feature scope or Feature flow.
 3. Stories are neither missing nor overloaded relative to their approved business scope.
-4. Features are neither missing nor so fragmented that they collapse into field-level UI detail.
-5. Utility groupings such as search, filter, and sort are included where they materially belong.
+4. Story slicing reflects meaningful user behavior rather than screen fragmentation.
+5. Utility behaviors such as search, filter, and sort are separated only when they materially deserve their own acceptance boundary.
 6. Story detail files follow one consistent filename and section structure.
 7. Preconditions, Main Flow, Alternative Flow, and Postconditions make the Story behavior understandable without ambiguity.
-8. Acceptance Criteria are testable, source-grounded, outcome-focused, and consistently formatted.
+8. Acceptance Criteria are source-grounded, outcome-focused, and consistently formatted.
 
 ## Anti-patterns
 
 - Mixing backlog business scope with milestone or release-planning content
 - Writing Stories that are too broad, too vague, or that mix multiple unrelated actions
+- Deriving Story structure from the old `Story -> Feature` hierarchy instead of from approved Feature behavior
 - Splitting Stories mechanically by screen, popup, or layout fragment instead of by user value
-- Writing Features that are too small, too vague, or too UI-fragmented
 - Writing Stories as field lists instead of business actions
 - Using implementation wording instead of business behavior
 - Using `User` as the main actor when a more precise actor exists
@@ -534,7 +515,7 @@ A Story and AC set follows this convention when:
 
 ## Cross-references
 
-- [foso-epic-conventions.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/convention%20set-1/foso-epic-conventions.md) — Epic decomposition and Epic-level scope logic
-- [foso-feature-spec-conventions.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/convention%20set-1/foso-feature-spec-conventions.md) — convention for writing Feature specification files
-- [agile.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/agile.md) — execution skill for Epic, Feature, Story, and AC definition
-- [business-audit.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/business-audit.md) — audit skill for checking whether Stories and AC still match approved business sources
+- [foso-epic-conventions.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/convention%20set-1/foso-epic-conventions.md) - Epic decomposition and Epic-level scope logic
+- [foso-feature-spec-conventions.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/convention%20set-1/foso-feature-spec-conventions.md) - convention for writing Feature specification files
+- [agile.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/agile.md) - execution skill for Epic, Feature, Story, and AC definition
+- [business-audit.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/business-audit.md) - audit skill for checking whether Stories and AC still match approved business sources

@@ -133,7 +133,7 @@ When a Feature is broad enough to require Stories:
 
 - break the Feature flow into smaller user-centered behavior slices
 - ensure each Story still includes user intent, business condition, system response, and verifiable outcome
-- use the `As an ...` structure only when it improves clarity; keep actor, action, and value explicit even if the wording is lighter
+- write each Story in the standard User Story pattern: `As an <actor>, I want <action or capability>, so that <outcome or value>`
 - avoid splitting by screen shell, form shell, popup shell, or success page unless the business value truly separates that way
 
 Good Stories are complete enough to review, build, and test as one coherent behavior.
