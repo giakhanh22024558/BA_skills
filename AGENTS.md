@@ -38,3 +38,8 @@ The agent must not create, edit, rename, move, or delete files until the user ex
 - Only preserve the user's wording verbatim when the user explicitly confirms that the output must follow the original wording exactly.
 - Ensure every output artifact uses correct encoding end to end. Do not leave broken characters, mojibake, missing diacritics, or any text corruption caused by encoding mismatches.
 - Before finalizing an output file, verify that the content is preserved in the correct encoding for that artifact, with UTF-8 preferred unless the active project convention or file format requires another encoding.
+- After completing any approved change, always end the final response with a concise change summary that states:
+  - which files or artifacts changed
+  - what was added, updated, or removed
+  - which validation or verification checks were completed
+  - any remaining follow-up, limitation, or user confirmation, when applicable
