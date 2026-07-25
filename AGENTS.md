@@ -9,6 +9,7 @@ Use the BA skill and convention set in this `BA_skills` repository as the defaul
   - `convention set-1/foso-epic-conventions.md` for Epic work
   - `convention set-1/foso-feature-spec-conventions.md` for Feature spec work
   - `convention set-1/foso-story-ac-conventions.md` for Story and AC work
+- Use `ba-professional` with `convention set-1/foso-planning-conventions.md` when the request involves backlog planning tables, priority assignment, dependency sequencing, Sprint or release placement, readiness, or capacity-aware delivery recommendations.
 - Use `diagram-wireframe` with `convention set-1/foso-wireframe-conventions.md` only when the request is about wireframes, screen flows, or layout-level interaction structure.
 - Use `business-audit` only when the task is to compare outputs against approved business documents, detect gaps, or check logical alignment across artifacts.
 - Do not load or apply every BA skill or every convention by default. Select the smallest relevant skill and convention set that fully supports the user's actual request.
