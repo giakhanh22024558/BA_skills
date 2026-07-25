@@ -41,6 +41,208 @@ Use the planning view to define:
 
 Keep planning metadata traceable to canonical backlog IDs. Do not duplicate or silently rewrite business scope in the planning file.
 
+## Canonical backlog document layout
+
+Use the following structure for a FosEdu business backlog file:
+
+```text
+# Business Backlog - <Scope or release>
+
+## 1. Mục đích
+## 2. Câu hỏi mục tiêu
+## 3. Nguyên tắc trình bày
+## 4. Tác nhân nghiệp vụ
+   - Actor table
+   - Actor-control notes
+## 5. Tổng hợp backlog items
+   - Epic summary table
+## 6. Quyết định cấu trúc và rà overlap
+   ### 6.1 Quyết định cấu trúc
+   ### 6.2 Quyết định rà overlap
+   ### 6.3 Ghi chú kiểm soát thay đổi
+## 7. Backlog nghiệp vụ theo Epic
+   ### EPIC-XX - <Epic name>
+   - Trọng tâm
+   #### Ghi chú overlap
+   #### FEAT-XXX - <Feature name>
+   - Story table
+   #### Cụm deprecated
+```
+
+Keep the numbered top-level sections stable so reviews, audits, exports, and future automation can locate the same content reliably.
+
+### 1. Mục đích
+
+State:
+
+- the business area and release scope covered
+- why the backlog exists
+- which downstream tools or artifacts consume it
+
+Keep this section short. Do not put delivery status or detailed scope lists here.
+
+### 2. Câu hỏi mục tiêu
+
+List the business questions the backlog must collectively answer.
+
+Use questions that remain meaningful across multiple Epics, such as:
+
+- whether the platform supports the intended business operation
+- whether users can monitor or control the operation
+- whether the platform can demonstrate progress or quality outcomes
+
+Do not use this section as a Feature wish list.
+
+### 3. Nguyên tắc trình bày
+
+Declare the active structural rules, including:
+
+- use `Epic -> Feature -> Story`
+- keep one hierarchy level per heading or row
+- treat Story as a specific actor capability
+- keep business scope separate from delivery planning
+- identify the active convention sources
+
+Add project-specific presentation rules only when they materially change how the backlog is maintained.
+
+### 4. Tác nhân nghiệp vụ
+
+Use this table:
+
+| STT | Tác nhân | Vai trò nghiệp vụ | Phạm vi tương tác chính |
+|---|---|---|---|
+| `1` | `<canonical actor>` | `<business responsibility>` | `<main interaction scope>` |
+
+Follow the table with actor-control notes that define:
+
+- the canonical actors allowed in new or refined Stories
+- how automated system behavior must be represented
+- which legacy actor labels require later normalization
+
+Do not silently rewrite legacy actor labels while performing an unrelated planning update. Handle actor normalization as an explicit audit or approved backlog change.
+
+### 5. Tổng hợp backlog items
+
+Use this Epic summary table:
+
+| Epic ID | Epic | Trọng tâm nghiệp vụ | Số feature | Số story |
+|---|---|---|---:|---:|
+| `EPIC-XX` | `<Epic name>` | `<business focus>` | `<count>` | `<count>` |
+| Tổng |  |  | `<total>` | `<total>` |
+
+Update counts whenever active backlog structure changes. Define explicitly whether deprecated items remain included in each count and apply that choice consistently.
+
+Do not derive priority or implementation order from the order of rows in this summary.
+
+### 6. Quyết định cấu trúc và rà overlap
+
+#### 6.1 Quyết định cấu trúc
+
+Record approved decisions about:
+
+- hierarchy changes
+- grouping and section placement
+- preservation of canonical IDs
+- migration from flat tables to Epic and Feature clusters
+
+#### 6.2 Quyết định rà overlap
+
+Record how overlapping capabilities were:
+
+- kept separate
+- merged
+- moved to another Epic or Feature
+- marked deprecated
+
+Place detailed overlap notes near the affected Epic or Feature. Keep this section as the cross-backlog summary of those decisions.
+
+#### 6.3 Ghi chú kiểm soát thay đổi
+
+State what the current revision did and did not change, including:
+
+- IDs preserved
+- priority or status preserved
+- scope unchanged or explicitly changed
+- grouping or presentation changes
+- source or approval used for any material decision
+
+### 7. Backlog nghiệp vụ theo Epic
+
+Use this hierarchy for each Epic:
+
+```text
+### EPIC-XX - <Epic name>
+
+Trọng tâm: <business capability boundary>.
+
+#### Ghi chú overlap
+
+- <overlap, boundary, historical, or deprecation note>
+
+#### FEAT-XXX - <Feature name>
+
+<Story table>
+```
+
+The Epic focus must describe its business boundary. It must not become a milestone summary or implementation plan.
+
+Use an Epic-level overlap note when the issue affects several Features. Put Feature-specific notes directly beside the relevant Feature.
+
+### Story table
+
+Use this table under each Feature:
+
+| Story ID | User Story | Priority | Status | Lifecycle | Sprints | Story-point (ft. BA) | Story-point (ft. Dev) |
+|---|---|---|---|---|---|---|---|
+| `STORY-XXX` | `As an <actor>, I want <capability>, so that <business value>` | `<priority>` | `<status>` | `<lifecycle>` | `<Sprint or blank>` | `<BA estimate or blank>` | `<Dev estimate or blank>` |
+
+Rules:
+
+- Keep the canonical Story ID unchanged unless an approved migration explicitly replaces it.
+- Keep one Story per row.
+- Keep Story wording business-facing and actor-specific.
+- Use the priority definitions in this convention.
+- Use `Lifecycle` to preserve `Active`, `Inactive`, and `Deprecated` history.
+- Leave an unknown Sprint or estimate blank; do not invent values.
+- Treat BA estimates as analysis support only. Engineering owns Dev estimates.
+- Keep detailed priority rationale, dependencies, readiness, risk, and capacity in the planning view.
+
+### Deprecated groups
+
+When several deprecated Features belong to one historical capability:
+
+- place them under a clearly labeled `Cụm ... deprecated` heading
+- preserve their IDs and Story history
+- keep them visually separate from active scope
+- do not schedule them without an approved reactivation decision
+
+Do not delete deprecated history merely to simplify the active backlog view.
+
+## Planning separation rule
+
+The canonical backlog may retain compact delivery metadata already used by the project, such as:
+
+- `Priority`
+- `Status`
+- `Lifecycle`
+- `Sprints`
+- BA and Dev estimates
+
+Treat those fields as a current-state snapshot, not as a complete planning decision.
+
+Keep the following in the planning view defined by this convention:
+
+- priority evidence and decision owner
+- dependency graph and critical path
+- readiness and blockers
+- risk and constraints
+- capacity assumptions
+- detailed Sprint or release sequence
+- planning decisions and review dates
+- timeline diagrams
+
+The current FosEdu backlog contains `Feature Delivery Planning` and `Timeline Diagram` inside `EPIC-10`. Treat these as a legacy exception to migrate into the planning view when that backlog area is next revised. Do not use this exception as the template for new Epics.
+
 ## Canonical planning table
 
 Use one row per planned delivery item. Prefer Feature-level rows for roadmap or release planning and Story-level rows for Sprint planning.
