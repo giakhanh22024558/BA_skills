@@ -37,6 +37,7 @@ Use convention-driven routing only:
   - use this skill for problem framing, stakeholder alignment, artifact selection, governance, prioritization, traceability, and change impact
   - use [`agile.md`](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/agile.md) for Epic, Feature, Story, and Acceptance Criteria definition plus backlog decomposition
   - use [`diagram-wireframe.md`](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/diagram-wireframe.md) for screen structure, layout, and wireframe packages
+- When the request involves a planning table, priority assignment, dependency sequencing, Sprint or release placement, readiness, or capacity, load the active planning convention. For FosEdu, use `convention set-1/foso-planning-conventions.md`.
 - If the convention does not declare a path for one of these topics, surface the gap explicitly and use the nearest approved project source instead of inventing a new path.
 
 ## Step 3: Run the core BA workflow
@@ -111,6 +112,19 @@ For any non-trivial effort, maintain:
 - a simple decision log
 
 If the work is adaptive, keep artifacts lighter but never let ownership, priorities, and decisions become implicit.
+
+### 7. Separate backlog scope from delivery planning
+
+Keep the canonical business backlog focused on business capability and acceptance scope. Put priority rationale, dependencies, readiness, estimates, capacity, and Sprint or release placement in the planning view defined by the active planning convention.
+
+When recommending sequence:
+
+- protect mandatory security, compliance, data-integrity, and production-blocking work
+- implement foundations that unlock downstream capabilities
+- prefer thin end-to-end value slices over isolated screen completion
+- account for time criticality, risk reduction, readiness, and capacity
+- keep blocked or unready work out of committed Sprint capacity
+- record the decision owner and rationale instead of presenting priority as self-evident
 
 ## Deliverable rules
 

@@ -38,7 +38,9 @@ Use convention-driven routing only:
   - Epic rules and decomposition logic
   - Feature spec structure and section rules
   - Story detail structure and AC writing rules
+  - planning rules for priority, dependency sequencing, readiness, and Sprint or release placement
   - source inputs such as requirement docs, SRS sections, change requests, existing backlog items, approved wireframes, and confirmed clarifications
+- When backlog items must be prioritized or scheduled, load the active planning convention. For FosEdu, use `convention set-1/foso-planning-conventions.md`. Keep planning metadata separate from canonical business scope.
 - If the convention does not declare a needed path or format, surface the gap explicitly and use the nearest approved project source instead of inventing a structure.
 
 ## Step 3: Decide the right artifact level
@@ -194,6 +196,15 @@ Check whether the backlog artifacts are:
 - decomposable into downstream design, engineering, and QA work
 
 Call out ambiguity, missing source support, hidden dependencies, overlap, and approval gaps explicitly.
+
+When the request includes planning, also verify that:
+
+- every planned row maps to a canonical backlog ID
+- priority has evidence and a decision owner
+- dependencies and readiness are explicit
+- sequence follows the critical path and a coherent end-to-end business journey
+- blocked, inactive, or deprecated items are not silently committed to a Sprint
+- estimates and capacity assumptions come from the responsible delivery team
 
 ## Deliverable rules
 

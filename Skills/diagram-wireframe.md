@@ -17,9 +17,10 @@ The output of this skill is a decision-ready wireframe package:
 ## Workflow
 
 1. Frame the screen change.
-2. Choose the right source and convention path.
-3. Produce only the wireframe artifacts needed to move design and delivery forward.
-4. Keep structure, assumptions, traceability, and navigation explicit.
+2. Present the proposed layout and component plan for approval.
+3. Choose the right source and convention path.
+4. Produce only the wireframe artifacts needed to move design and delivery forward.
+5. Keep structure, assumptions, traceability, and navigation explicit.
 
 ## Step 1: Frame the wireframe assignment
 
@@ -32,6 +33,41 @@ Start every wireframe task by answering:
 - What artifact is actually needed now: one HTML screen, a modal, a state variant, a component-spec doc, or a client-review package?
 
 If the request is underspecified, make only the minimum assumptions needed to continue and record them explicitly.
+
+### Mandatory layout preview in the plan
+
+Before creating or editing any wireframe artifact, always include a simple ASCII layout preview in the proposed plan. The preview must make the intended content hierarchy reviewable before implementation.
+
+For each visible region in the ASCII layout, state:
+
+- the region's business purpose and content
+- the layout pattern, such as header, sidebar-content, single column, split panel, grid, table area, or modal
+- the components planned for that region
+- important navigation, visibility, permission, or state behavior when applicable
+- the approved source or explicit assumption supporting each meaningful component
+
+Keep the preview structural and low-fidelity. Use concise labels instead of decorative detail. Example:
+
+```text
++--------------------------------------------------+
+| Header: Breadcrumb | Page title | Primary action |
++----------------------+---------------------------+
+| Filter sidebar       | Main content              |
+| - Search input       | - Summary cards           |
+| - Select filters     | - Data table              |
+| - Reset button       | - Pagination              |
++----------------------+---------------------------+
+```
+
+Accompany the ASCII preview with a compact content-to-component map:
+
+| Region | Content purpose | Layout | Components |
+|---|---|---|---|
+| Header | Context and primary action | Horizontal header | Breadcrumb, title, primary button |
+| Filter sidebar | Narrow the visible records | Fixed side panel | Search input, select filters, reset button |
+| Main content | Summarize and browse records | Vertical content stack | Summary cards, data table, pagination |
+
+Do not start the HTML or companion-spec implementation until this layout and component plan has been presented and approved under the active project approval rules.
 
 ## Step 2: Choose the path
 
@@ -143,6 +179,7 @@ When the wireframe is meant for review:
 
 ## Deliverable rules
 
+- Always present an ASCII layout preview and content-to-component map in the plan before implementation.
 - Make every wireframe artifact decision-oriented, not merely illustrative.
 - Keep the HTML self-contained and low-fidelity.
 - Show only supported or explicitly assumed behavior.

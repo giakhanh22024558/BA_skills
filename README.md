@@ -15,6 +15,7 @@ Shared BA skills and reusable convention packages extracted from project workspa
 
 - BA artifact convention files for Epic / Story / Feature work
 - Feature spec and AC writing conventions
+- backlog planning, prioritization, dependency sequencing, and readiness conventions
 - wireframe working conventions
 
 ## convention set-2
