@@ -43,6 +43,7 @@ For each visible region in the ASCII layout, state:
 - the region's business purpose and content
 - the layout pattern, such as header, sidebar-content, single column, split panel, grid, table area, or modal
 - the components planned for that region
+- which components are required in that region versus conditionally shown by state, permission, or data
 - important navigation, visibility, permission, or state behavior when applicable
 - the approved source or explicit assumption supporting each meaningful component
 
@@ -66,6 +67,15 @@ Accompany the ASCII preview with a compact content-to-component map:
 | Header | Context and primary action | Horizontal header | Breadcrumb, title, primary button |
 | Filter sidebar | Narrow the visible records | Fixed side panel | Search input, select filters, reset button |
 | Main content | Summarize and browse records | Vertical content stack | Summary cards, data table, pagination |
+
+Treat this approved layout preview and content-to-component map as the implementation contract for the wireframe.
+
+After approval:
+
+- do not add extra sections, containers, or components that were not included in the approved plan
+- do not insert decorative summary blocks, helper panels, side content, or extra CTA groups just to make the screen feel fuller
+- do not silently promote a conditional component into a default visible component
+- if implementation reveals that a missing component is genuinely required, pause and raise it as a plan change instead of adding it silently
 
 Do not start the HTML or companion-spec implementation until this layout and component plan has been presented and approved under the active project approval rules.
 
@@ -115,6 +125,7 @@ Before drawing, define:
 - which component-spec structure the convention requires for this project
 - whether the result is for internal build alignment or client-facing review
 - which layout options best support user scanning, task completion, and content hierarchy without changing the underlying business meaning
+- how specification wording, labels, statuses, helper text, and CTA text should be translated into user-facing UI language
 
 Keep the wireframe low-fidelity. The goal is structural clarity, not polished UI styling.
 Even in low fidelity, the wireframe must still follow the project's convention-defined system design rather than introducing ad hoc styling or a parallel component language.
@@ -130,10 +141,18 @@ Turn source material into explicit screen structure:
 - conditions that show, hide, enable, or disable components
 - empty states, warning states, and alternate states when needed
 - the source basis for each meaningful component and content block
+- the user-facing wording approach for labels, button text, status text, helper text, and empty-state text
 
 Use one file per meaningful screen state when business logic changes what the user can see or do.
 When choosing component forms, labels, and visual patterns, reuse the convention-defined system-design patterns for that project instead of inventing new ones.
 When choosing layout, explore arrangements that improve readability, reduce cognitive load, and make the main task easier to complete, but do not introduce unsupported UI content just to fill space or make the screen feel richer.
+
+When converting specification content into on-screen text:
+
+- do not copy requirement sentences, BA wording, AC wording, or raw business-rule language directly into the UI
+- rewrite labels, helper text, statuses, and CTA wording into concise, user-facing language that fits real usage on the screen
+- keep the business meaning intact while changing the presentation style so the UI reads like a product, not like a requirement document
+- preserve exact original wording only when the approved source explicitly requires a fixed message, warning, legal text, system notification, or validation message
 
 ### 4. Choose the lightest wireframe format that increases clarity
 
@@ -152,9 +171,11 @@ Every wireframe artifact must answer a question that plain text alone would answ
 - Ensure every meaningful component, label, CTA, table column, summary metric, helper text, and displayed value can be traced to a source such as a spec, story, AC, SRS, approved clarification, or an explicit assumption.
 - Keep the HTML free of prose notes and long explanations that do not belong in the user-facing screen.
 - Put behavior, rules, and assumptions into the companion `.md`, not into visible UI copy.
+- Treat the approved layout preview and content-to-component map as binding. The rendered wireframe should not go beyond that approved structure unless a new change is explicitly approved.
 - Write the companion `.md` using the exact component-spec structure declared by the convention. Do not invent new headings, new tables, new column orders, or a custom spec format when the project convention already defines one.
 - If a detail is uncertain, record it as an explicit assumption rather than hiding it inside the layout.
 - Remove or question any element that has no clear source, no business purpose, or no real value when displayed to the user.
+- Rewrite visible UI wording into product-appropriate language unless the source explicitly mandates exact displayed text.
 
 ### 6. Manage assumptions and navigation explicitly
 
@@ -189,6 +210,8 @@ When the wireframe is meant for review:
 - Follow the convention-defined system design exactly for that project, including shared tokens, CSS sources, typography, spacing, and component patterns.
 - Follow the convention-defined component-spec structure exactly for that project, including section order, headings, table schema, field naming, and assumption format.
 - Ensure every displayed element has a clear source basis or an explicit assumption.
+- Ensure every displayed element also exists in the approved layout/component plan; treat missing-plan additions as scope changes, not implementation freedom.
+- Convert business-spec wording into user-appropriate UI text instead of pasting requirement language directly into the screen, except for explicitly fixed messages.
 - Use layout creativity to improve usability, hierarchy, and flow, not to introduce unsupported UI content.
 - Prefer simple, readable screens over dense mockups with too much explanation.
 
@@ -211,6 +234,8 @@ Unless the user asks for a specific format, prefer one of these:
 - Using one file for multiple materially different states that should be separated
 - Inventing unsupported data, CTAs, or calculations for visual completeness
 - Adding text, buttons, sections, indicators, or helper content with no source or no real display value
+- Adding new components or sections during implementation that were not part of the approved layout/component plan
+- Copying raw specification language, AC wording, or business-rule sentences directly into the user-facing UI when the source did not require exact wording
 - Breaking convention-defined folder, naming, or linking rules
 - Ignoring the convention-defined system design and introducing a parallel visual language
 - Writing component specs in a custom format when the convention already defines the required structure
