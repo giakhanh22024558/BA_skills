@@ -1,4 +1,4 @@
-# Wireframe — working convention
+# Wireframe - working convention
 
 How to organize, name, structure, and review wireframe outputs. **Applies to every project** that uses the wireframe skill; a project may override specific locations, design-system sources, naming rules, or packaging rules in its active wireframe convention.
 
@@ -78,7 +78,7 @@ Meaning:
 - `module/quizz/` contains screens that come from the Module tab's quiz flow
 - `module/folder/` contains screens that come from the Module tab's folder or file-management flow
 
-## State splitting — when a separate file is required
+## State splitting - when a separate file is required
 
 Create a separate wireframe file when a different business state changes:
 
@@ -99,7 +99,7 @@ student/portal/
   Student-Learning-Dashboard-Session-Not-Ready-Wireframe.html
 ```
 
-Do not keep “has data” and “empty state”, or “allowed action” and “not allowed action”, inside one reference wireframe when those states produce materially different behavior.
+Do not keep "has data" and "empty state", or "allowed action" and "not allowed action", inside one reference wireframe when those states produce materially different behavior.
 
 ## Modal handling convention
 
@@ -214,7 +214,7 @@ When creating or editing wireframes, follow this order:
 13. Recheck UTF-8 encoding before finishing.
 14. If one screen has multiple materially different business states, split them into separate wireframe files.
 
-## System design — mandatory alignment
+## System design - mandatory alignment
 
 Every new or updated wireframe must follow the **project-defined system design source**.
 
@@ -242,7 +242,7 @@ If additional CSS is needed for a specific site or feature, it must extend the a
 
 When updating older wireframes, prefer moving repeated styling back into the shared system-design area so later design changes can propagate consistently.
 
-## Content discipline — what may appear on the wireframe
+## Content discipline - what may appear on the wireframe
 
 Only show content that has real display value for the user and is supported by one of these:
 
@@ -267,6 +267,60 @@ Prefer the smallest amount of on-screen content that still lets the user:
 Do not expose internal business explanations, hidden calculation notes, tenant notes, requirement references, or backlog references as visible UI copy unless the source explicitly says the user must see them.
 
 Only show status, statistics, progress, reminders, warnings, classifications, or suggested next actions when the current system genuinely supports the logic needed to calculate and render them correctly.
+
+## Chart and diagram convention for dashboard wireframes
+
+Use charts or diagrams in dashboard wireframes only when they help the reviewer understand supported data faster than cards, tables, or progress lists already can.
+
+### When chart usage is allowed
+
+Charts may appear when:
+
+- the screen is a dashboard, analytics area, progress view, or reporting-oriented summary screen
+- the metric, state, or trend already exists in approved business sources
+- the chart improves readability of the same supported information instead of inventing a new business story
+
+Do not add a chart only to make the layout feel richer or more modern.
+
+### Library preference
+
+Use:
+
+- `Chart.js` for simple wireframe visualization such as `line`, `bar`, `pie`, or `doughnut`
+- `ECharts` only when the dashboard needs a more complex structure such as multiple series, multiple axes, or denser state visualization that would become awkward in `Chart.js`
+
+Keep the implementation minimal. The library is only a presentation aid for the wireframe, not part of the business logic definition.
+
+### Data and traceability rules
+
+Every chart must stay grounded in approved business sources.
+
+That means:
+
+- each metric, label, legend item, series, and status grouping must have a source basis
+- mock data should reflect the supported entities, states, or trends already present in the same screen or in the approved business documents
+- the chart must not introduce new KPIs, derived states, or calculation logic that the current system does not define
+
+If the team cannot explain where a chart value comes from or what business rule supports it, remove the chart or rewrite it as an explicit assumption.
+
+### Layout and UI constraints
+
+When a chart is used:
+
+- place it inside a section with a clear business purpose
+- use a short section title that helps the reviewer understand what the chart represents
+- keep the surrounding layout minimal and do not add extra CTA groups, helper panels, or decorative blocks unless a source explicitly requires them
+- do not let the chart hide the primary number, main status, or key label when the user still needs those values visible directly
+- do not replace a simpler representation when a card, table, or list would communicate the supported information more clearly
+
+### Technical wireframe constraints
+
+When loading a chart library from CDN:
+
+- keep the script usage short and readable
+- do not let the chart library become a dependency for unrelated screen behavior
+- ensure the layout still reads correctly if the chart fails to load
+- verify UTF-8 safety for all Vietnamese text in chart labels, legends, tooltip text, and mock data literals
 
 ## Source traceability rule
 
@@ -318,6 +372,8 @@ Before considering a wireframe cluster acceptable, verify:
 7. Every meaningful displayed element has a valid source basis or explicit assumption.
 8. Unsupported logic, unsupported data, and unsupported CTA states are not shown.
 9. The file encoding is valid UTF-8.
+10. If a dashboard uses a chart or diagram, every metric, label, and series is traceable to an approved source.
+11. If a dashboard uses a chart library, the fallback layout still remains readable when the chart does not load.
 
 ## Expected outcome
 
@@ -332,6 +388,7 @@ A wireframe cluster is acceptable under this convention when:
 7. The visible content stays minimal and action-oriented.
 8. Every logic-driven component can be traced back to a source and a business reason.
 9. Screens with materially different business states have separate files for review and implementation reference.
+10. Charts or diagrams, when used, remain presentation-only and do not introduce unsupported business meaning.
 
 ## Anti-patterns
 
@@ -339,6 +396,8 @@ A wireframe cluster is acceptable under this convention when:
 - Keeping important modals inline-only with no independent wireframe file
 - Using JS panel toggles as the main navigation model between major screens
 - Adding unsupported labels, metrics, helper text, or CTA buttons
+- Adding charts, diagrams, or dashboard metrics that have no approved business source
+- Using a chart to imply new business logic, new KPIs, or new derived states that the specification never defined
 - Showing logic-heavy values that the system does not actually support
 - Ignoring the project system design and inventing a parallel style system
 - Editing completed historical wireframes without explicit approval
@@ -347,7 +406,7 @@ A wireframe cluster is acceptable under this convention when:
 
 ## Cross-references
 
-- [foso-story-ac-conventions.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/convention%20set-1/foso-story-ac-conventions.md) — Story and AC rules that often serve as source input for wireframe behavior
-- [foso-epic-conventions.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/convention%20set-1/foso-epic-conventions.md) — project rules for Epic decomposition and Story grouping
-- [diagram-wireframe.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/diagram-wireframe.md) — execution skill for producing wireframe outputs
-- [business-audit.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/business-audit.md) — audit skill for checking whether wireframes still match business documents
+- [foso-story-ac-conventions.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/convention%20set-1/foso-story-ac-conventions.md) - Story and AC rules that often serve as source input for wireframe behavior
+- [foso-epic-conventions.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/convention%20set-1/foso-epic-conventions.md) - project rules for Epic decomposition and Story grouping
+- [diagram-wireframe.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/diagram-wireframe.md) - execution skill for producing wireframe outputs
+- [business-audit.md](C:/Users/Admin/Desktop/Fos_edu/BA_skills/Skills/business-audit.md) - audit skill for checking whether wireframes still match business documents
