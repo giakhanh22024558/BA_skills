@@ -33,7 +33,7 @@ The agent must not create, edit, rename, move, or delete files until the user ex
 - If the request is ambiguous, ask for clarification before editing.
 - If a source, convention, or scope conflicts with another approved source, surface the conflict first.
 - When proposing changes, prefer the smallest safe edit set that satisfies the request.
-- After completing an approved content change, create a Git commit for that change by default. Use a commit message that reflects the actual scope, and do not mix unrelated local changes into the same commit unless the user explicitly approves that broader scope.
+- After any approved change is implemented, the agent must create a Git commit immediately. Only skip the commit when the user explicitly says the change should remain uncommitted. Use a commit message that reflects the exact scope, and do not mix unrelated local changes into the same commit unless the user explicitly approves that broader scope.
 - Choose skills and conventions based on the user's actual need, artifact type, and decision context. Do not apply unrelated skills or conventions just because they are available in the repository.
 - Do not copy the user's prompt wording directly into the final artifact by default. Use the prompt as intent input, then expand, refine, and deepen the content into clearer business-facing output with stronger structure and more complete detail.
 - Only preserve the user's wording verbatim when the user explicitly confirms that the output must follow the original wording exactly.
